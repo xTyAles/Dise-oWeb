@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- lang indica al navegador y al lector de pantalla que el contenido está en español. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport evita que el móvil simule una pantalla de escritorio. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | NFS Most Wanted Cars</title>
+  <!-- Bootstrap se carga primero para que style.css pueda ajustar sus componentes. -->
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- defer espera a que el HTML esté disponible antes de ejecutar las animaciones. -->
+  <script src="script.js" defer></script>
+</head>
+<body class="page-0">
+  <!-- Este enlace aparece al navegar con Tab y permite saltar la cabecera. -->
+  <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="stage">
+  <!-- Barra común. navbar organiza la marca y los enlaces. En móvil, los enlaces pasan debajo de la marca. -->
+  <header class="site-header">
+    <nav class="navbar site-nav d-flex flex-wrap" aria-label="Navegación principal">
+      <a class="brand d-inline-flex align-items-center" href="index.html"><img src="assets/images/0-imgImage1.png" alt="" width="49" height="49"><span>CARS</span></a>
+      <ul class="nav nav-pills">
+          <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="coches.html">Coches</a></li>
+          <li class="nav-item"><a class="nav-link" href="black-list.html">Black List</a></li>
+      </ul>
+    </nav>
+  </header>
+    <!-- Portada. La foto es decorativa y se carga desde style.css; aquí va el contenido legible. -->
+    <main id="contenido" class="hero-content">
+      <div class="hero-copy" data-intro>
+        <h1>Need for Speed: revive el caos callejero del 2005.</h1>
+        <p>Explora los autos más icónicos del Need For Speed: Most Wanted (2005)</p>
+        <!-- Los enlaces navegan a páginas HTML, por eso usan a aunque parezcan botones. -->
+        <div class="hero-actions d-flex flex-wrap align-items-center">
+          <a class="btn btn-top" href="coches.html">Ver Top 05</a>
+          <a class="blacklist-link" href="black-list.html">Ver la Black List &gt;</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- Pie común. La cuadrícula de Bootstrap coloca los tres bloques en una fila a partir del tamaño md. -->
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="row footer-row">
+        <div class="col-md-auto"><a class="brand d-inline-flex align-items-center" href="index.html"><img src="assets/images/0-imgImage1.png" alt="" width="49" height="49"><span>CARS</span></a></div>
+        <div class="col-md project-note">
+          <h2>Sobre el Proyecto</h2>
+          <p>Este sitio fue desarrollado como parte de un proyecto universitario con temática basada en el videojuego Need for Speed: Most Wanted (2005).</p>
+        </div>
+        <nav class="col-md-auto footer-nav" aria-label="Enlaces del pie">
+          <h2>Enlaces</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="coches.html">Coches</a></li>
+            <li><a href="black-list.html">Black List</a></li>
+          </ul>
+        </nav>
+      </div>
+      <!-- El año se conserva tal como aparece en el diseño original. -->
+      <p class="copyright mb-0">© 2025 NFS Most Wanted Cars | Proyecto académico sin fines de lucro</p>
+    </div>
+  </footer>
+</body>
+</html>

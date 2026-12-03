@@ -1,0 +1,337 @@
+/* Audiowide de peso 400, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Audiowide';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/audiowide-400.ttf) format('truetype');
+}
+
+/* Orbitron de peso 400, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/orbitron-400.ttf) format('truetype');
+}
+
+/* Orbitron de peso 500, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/orbitron-500.ttf) format('truetype');
+}
+
+/* Orbitron de peso 700, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/fonts/orbitron-700.ttf) format('truetype');
+}
+
+/* Rajdhani de peso 500, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/rajdhani-500.ttf) format('truetype');
+}
+
+/* Rajdhani de peso 600, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/rajdhani-600.ttf) format('truetype');
+}
+
+/* Rajdhani de peso 700, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/fonts/rajdhani-700.ttf) format('truetype');
+}
+
+/* Rubik de peso 400, cargada desde la carpeta del proyecto. */
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/rubik-400.ttf) format('truetype');
+}
+
+/* 1. Variables generales. --u equivale a un píxel del diseño cuando la pantalla mide
+   1728 px. Los márgenes y tamaños de escritorio se reducen juntos en pantallas más estrechas. */
+:root {
+  --u: min(0.05787037vw, 1px);
+  --surface: #0f0f0f;
+  --footer: #363636;
+  --text: #fff;
+  --cyan: #00cfff;
+  --orange: #ff6a00;
+  --font-title: Orbitron, system-ui, sans-serif;
+  --font-ui: Rajdhani, system-ui, sans-serif;
+  --font-body: Rubik, system-ui, sans-serif;
+  --ease: 240ms ease;
+}
+
+/* El fondo oscuro también se ve antes de que terminen de cargar las imágenes. */
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+a { color: inherit; }
+img { display: block; }
+
+/* El contorno visible ayuda a seguir la posición del teclado. */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 3; padding: .65rem; background: var(--surface); }
+
+/* 2. Encabezado compartido. El escenario sirve de referencia para la cabecera
+   y sus fondos. El SVG proviene de la línea horizontal del diseño. */
+.stage {
+  position: relative;
+  max-width: 1728px;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  background: url("assets/images/0-imgLine1.svg") center bottom / auto 1px no-repeat;
+}
+
+.page-1 .site-header { background-image: url("assets/images/1-imgLine1.svg"); }
+.page-2 .site-header { background-image: url("assets/images/2-imgLogo.svg"); }
+
+.site-nav {
+  min-height: calc(94 * var(--u));
+  padding: calc(21 * var(--u)) calc(91 * var(--u)) calc(24 * var(--u)) calc(172 * var(--u));
+  gap: .5rem;
+}
+
+.brand {
+  color: var(--text);
+  gap: calc(20 * var(--u));
+  font: 400 clamp(1rem, calc(30 * var(--u)), 1.875rem) var(--font-title);
+  text-decoration: none;
+}
+
+/* Se conserva la proporción cuadrada del icono de la marca. */
+.brand img { width: clamp(1.75rem, calc(49 * var(--u)), 3.0625rem); height: auto; border-radius: 30%; }
+.site-nav .nav { gap: clamp(.4rem, calc(32 * var(--u)), 2rem); }
+
+.site-nav .nav-link {
+  display: grid;
+  align-items: center;
+  min-height: calc(49 * var(--u));
+  min-width: calc(98 * var(--u));
+  padding: .2em .55em;
+  border-radius: 999px;
+  background: rgb(217 217 217 / 30%);
+  color: var(--text);
+  font: 500 clamp(.875rem, calc(22 * var(--u)), 1.375rem) var(--font-ui);
+  text-align: center;
+  transition: background var(--ease);
+}
+
+.site-nav .nav-item:last-child .nav-link { min-width: calc(118 * var(--u)); }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus-visible { background: rgb(217 217 217 / 45%); }
+
+/* 3. Inicio. El degradado uniforme reproduce la capa negra semitransparente de Figma.
+   El fondo se amplía para reproducir el recorte de la fotografía. */
+.hero-content {
+  min-height: calc(1117 * var(--u));
+  padding: calc(402 * var(--u)) 8% calc(100 * var(--u)) calc(172 * var(--u));
+  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)),
+    url("assets/images/0-imgImage2.png") left calc(-96 * var(--u)) top / 128.82% 112.1% no-repeat;
+}
+
+.hero-copy { max-width: calc(727 * var(--u)); }
+.hero-copy h1 {
+  margin: 0 0 calc(46 * var(--u));
+  font: 700 clamp(1.65rem, calc(50 * var(--u)), 3.125rem)/1.25 var(--font-title);
+}
+.hero-copy p {
+  margin: 0 0 calc(45 * var(--u));
+  font: 500 calc(22 * var(--u))/1.27 var(--font-ui);
+}
+.hero-actions { margin-left: calc(3 * var(--u)); gap: calc(60 * var(--u)); font: 400 clamp(.85rem, calc(22 * var(--u)), 1.375rem) Audiowide, sans-serif; }
+.btn-top {
+  display: inline-grid;
+  place-items: center;
+  min-height: calc(68 * var(--u));
+  width: calc(346 * var(--u));
+  border: 0;
+  border-radius: calc(25 * var(--u));
+  background: var(--cyan);
+  color: #000;
+  font: inherit;
+  transition: background var(--ease), transform var(--ease);
+}
+.btn-top:hover, .btn-top:focus-visible { background: #70eaff; color: #000; transform: translateY(-2px); }
+.blacklist-link:hover { color: var(--cyan); }
+
+/* 4. Coches. Los paneles se colocan sobre tres fondos decorativos en capas.
+   La cuadrícula Bootstrap reserva cinco columnas a la ficha visual y siete al texto. */
+.car-list {
+  position: relative;
+  padding: calc(170 * var(--u)) calc(93 * var(--u)) calc(81 * var(--u));
+}
+.car-backgrounds { position: absolute; z-index: -1; inset: 0; display: flex; flex-direction: column; }
+.car-backgrounds div { flex-shrink: 0; background-repeat: no-repeat; }
+.car-backgrounds div:nth-child(1) {
+  height: calc(1117 * var(--u));
+  background: linear-gradient(#0005, #0005), url("assets/images/1-imgImage.png") left calc(-153 * var(--u)) top / 117.64% 102.38% no-repeat;
+}
+.car-backgrounds div:nth-child(2) {
+  height: calc(1080 * var(--u));
+  margin-top: calc(6 * var(--u));
+  background: linear-gradient(#0005, #0005), url("assets/images/1-imgImage8.png") left calc(-96 * var(--u)) top / 111.11% 100% no-repeat;
+}
+.car-backgrounds div:nth-child(3) {
+  height: calc(1269 * var(--u));
+  margin-top: calc(5 * var(--u));
+  background: linear-gradient(#0005, #0005), url("assets/images/1-imgImage9.png") left calc(-264 * var(--u)) top / 130.56% 100% no-repeat;
+}
+.car-card {
+  min-height: calc(559 * var(--u));
+  padding: calc(29 * var(--u)) calc(46 * var(--u)) calc(40 * var(--u)) calc(38 * var(--u));
+  border-radius: calc(25 * var(--u));
+  background: rgb(217 217 217 / 30%);
+}
+.car-card + .car-card { margin-top: calc(109 * var(--u)); }
+.car-rank {
+  margin: 0 0 calc(29 * var(--u));
+  color: var(--orange);
+  font: 500 clamp(1.6rem, calc(50 * var(--u)), 3.125rem)/1.26 var(--font-title);
+}
+.car-row { --bs-gutter-x: 0; }
+.car-figure { padding-right: calc(55 * var(--u)); }
+@media (min-width: 768px) {
+  /* Ajusta la división de Bootstrap a los anchos de los paneles de Figma. */
+  .car-row > .col-md-5 { width: 39.37%; }
+  .car-row > .col-md-7 { width: 60.63%; }
+}
+.car-photo { position: relative; overflow: hidden; aspect-ratio: 519 / 256; }
+.car-photo img { width: 100%; height: 100%; object-fit: cover; }
+.car-photo-carrera { width: 88.63%; margin-inline: auto; aspect-ratio: 460 / 256; }
+.car-photo-carrera img { position: absolute; width: 112.83%; height: 133.8%; left: -6.09%; top: -24.32%; }
+.car-caption { margin-top: calc(7 * var(--u)); text-align: center; }
+.car-caption h2 { font: 500 clamp(1rem, calc(30 * var(--u)), 1.875rem) var(--font-ui); }
+.car-badge { width: clamp(1.75rem, calc(59 * var(--u)), 3.6875rem); height: auto; }
+.car-description {
+  display: flex;
+  align-items: center;
+  min-height: calc(341 * var(--u));
+  padding: calc(16 * var(--u));
+  border-radius: calc(25 * var(--u));
+  background: rgb(217 217 217 / 40%);
+  font: 600 clamp(.97rem, calc(30 * var(--u)), 1.875rem)/1.25 var(--font-ui);
+}
+
+/* 5. Black List. En cada ficha el espacio se reparte según el ancho de las
+   tres imágenes en el diseño. object-fit conserva visualmente sus recortes. */
+.blacklist-content {
+  min-height: calc(1117 * var(--u));
+  padding: calc(226 * var(--u)) calc(68 * var(--u)) calc(132 * var(--u));
+  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)),
+    url("assets/images/2-imgImage.png") left calc(-194 * var(--u)) top / 121.96% 106.16% no-repeat;
+}
+.rival-grid { --bs-gutter-x: calc(85 * var(--u)); }
+.rival-column { display: grid; gap: calc(46 * var(--u)); }
+.rival { display: grid; grid-template-columns: 203.618fr 115.015fr 155.676fr; align-items: center; }
+.rival img { width: 100%; object-fit: cover; }
+.rival-car { aspect-ratio: 203.618 / 114.84; }
+.rival-portrait { aspect-ratio: 1; }
+.rival-signature { aspect-ratio: 155.676 / 77.838; }
+.rival .rival-signature-narrow { width: 66.6%; aspect-ratio: 103.676 / 77.838; justify-self: center; }
+
+/* 6. Pie. El texto más largo tiene su propio ancho para repetir el salto de línea de Figma. */
+.site-footer {
+  background: var(--footer);
+  padding: calc(88 * var(--u)) 1rem calc(87 * var(--u));
+}
+.footer-wrap { width: min(100%, calc(1184 * var(--u))); margin-inline: auto; }
+.footer-row { --bs-gutter-x: calc(24 * var(--u)); row-gap: 1rem; }
+.footer-row h2 { margin: 0 0 .15em; font: 700 clamp(1rem, calc(30 * var(--u)), 1.875rem) var(--font-ui); }
+.footer-row p, .footer-row li { font-size: clamp(1rem, calc(30 * var(--u)), 1.875rem); line-height: 1.2; }
+.footer-row p, .footer-row ul { margin-bottom: 0; }
+.project-note { padding-left: calc(60 * var(--u)); }
+.project-note p { max-width: calc(581 * var(--u)); }
+.footer-nav { min-width: calc(192 * var(--u)); }
+.footer-nav ul { padding-left: 1.5em; }
+.footer-nav li { margin-bottom: .3em; }
+.footer-nav a { text-decoration: none; }
+.footer-nav a:hover { text-decoration: underline; }
+.copyright { margin-top: calc(92 * var(--u)); text-align: center; font: 400 clamp(.78rem, calc(30 * var(--u)), 1.875rem)/1.35 var(--font-title); }
+
+@media (min-width: 768px) {
+  /* La leyenda del pie ocupa una sola línea en el diseño de escritorio. */
+  .copyright { white-space: nowrap; font-size: calc(29.5 * var(--u)); }
+}
+
+/* 7. Animaciones. La clase se añade al llegar a la zona visible.
+   El contenido permanece visible desde el primer momento, incluso sin JavaScript. */
+@keyframes enter-softly {
+  from { opacity: .55; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.motion-active { animation: enter-softly 480ms ease-out both; }
+
+/* 8. Adaptación móvil. Se usan medidas legibles, navegación con zonas táctiles
+   y una columna de contenido en pantallas donde no cabe la cuadrícula original. */
+@media (max-width: 767.98px) {
+  .site-nav { min-height: 70px; padding: .7rem 1rem; }
+  .site-nav .nav-link { min-height: 36px; }
+  .hero-content {
+    display: flex;
+    align-items: center;
+    min-height: max(540px, 85svh);
+    padding: 125px 1rem 3.5rem;
+    background-position: center, 43% center;
+    background-size: auto, cover;
+  }
+  .hero-copy { max-width: 33rem; }
+  .hero-copy h1 { margin-bottom: 1.2rem; }
+  .hero-copy p { margin-bottom: 1.4rem; font-size: 1.1rem; }
+  .hero-actions { gap: .9rem 1.4rem; }
+  .btn-top { width: auto; min-height: 44px; padding: .6rem 1.4rem; border-radius: 1rem; }
+  .car-list, .blacklist-content { padding: 120px 1rem 2rem; }
+  .car-backgrounds div:nth-child(n) { flex: 1 1 0; height: auto; margin: 0; background-size: auto, cover; background-position: center; }
+  .car-card { padding: 1rem; border-radius: .8rem; }
+  .car-card + .car-card { margin-top: 1.4rem; }
+  .car-rank { margin-bottom: .6rem; }
+  .car-figure { padding-right: 0; }
+  .car-caption { margin: .35rem 0 .9rem; }
+  .car-description { min-height: 0; padding: .8rem; border-radius: .7rem; }
+  .blacklist-content { background-size: auto, cover; background-position: center; }
+  .rival-grid { max-width: 32rem; margin-inline: auto; --bs-gutter-x: 0; row-gap: 1rem; }
+  .rival-column { gap: 1rem; }
+  .site-footer { padding: 2rem 1rem; }
+  .footer-wrap { width: 100%; }
+  .project-note { padding-left: calc(var(--bs-gutter-x) * .5); }
+  .project-note p { max-width: 32rem; }
+  .copyright { margin-top: 1.5rem; text-align: left; }
+}
+
+/* Se desactivan los desplazamientos si el sistema pide movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-active { animation: none; }
+  .btn-top, .site-nav .nav-link { transition: none; }
+  .btn-top:hover, .btn-top:focus-visible { transform: none; }
+}
