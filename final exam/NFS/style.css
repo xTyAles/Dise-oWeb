@@ -1,0 +1,127 @@
+/* Fuentes locales. El número indica el grosor. swap muestra texto mientras cargan. */
+@font-face { font-family: 'Audiowide'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/audiowide-400.ttf) format('truetype'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/orbitron-400.ttf) format('truetype'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/orbitron-500.ttf) format('truetype'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/orbitron-700.ttf) format('truetype'); }
+@font-face { font-family: 'Rajdhani'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/rajdhani-500.ttf) format('truetype'); }
+@font-face { font-family: 'Rajdhani'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/rajdhani-600.ttf) format('truetype'); }
+@font-face { font-family: 'Rajdhani'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/rajdhani-700.ttf) format('truetype'); }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/rubik-400.ttf) format('truetype'); }
+
+/* Base. rem depende del tamaño de letra del navegador y vw del ancho de ventana.
+   clamp(mínimo, valor adaptable, máximo) evita letras diminutas o gigantes. */
+:root {
+  --azul: #00cfff;
+  --titulo: clamp(1.65rem, 2.9vw, 3.125rem);
+  --texto: clamp(1.125rem, 1.74vw, 1.875rem);
+  --menu: clamp(1rem, 1.28vw, 1.375rem);
+}
+body { background: #101010; color: white; font-family: Rubik, sans-serif; }
+a { color: inherit; }
+a:hover { color: var(--azul); }
+
+/* Al pulsar Tab se ve el foco y aparece el atajo al contenido. */
+a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.skip-link { position: absolute; z-index: 2; padding: 1rem; background: black; }
+
+/* La barra queda sobre el fondo. isolation mantiene las fotos detrás de las fichas. */
+.stage { isolation: isolate; }
+.site-header { position: absolute; width: 100%; z-index: 1; border-bottom: 1px solid #ffffff55; }
+.site-nav { padding: max(.75rem, 1.3vw) 5% max(.75rem, 1.3vw) 10%; }
+.brand { gap: .65em; font: var(--texto) Orbitron; text-decoration: none; }
+.brand img { width: 1.63em; height: auto; border-radius: 30%; }
+
+/* Fondo translúcido y una línea azul bajo la página actual. */
+.nav-link { background: #d9d9d94d; padding: .5em 1em; font: 500 var(--menu)/1.25 Rajdhani; }
+.nav-link:hover { background: #ffffff66; }
+.nav-link[aria-current] { box-shadow: inset 0 -2px var(--azul); }
+
+/* Portada. El degradado oscuro mejora la lectura. El ancho de la foto reproduce el recorte. */
+.hero-content {
+  background: linear-gradient(#0006, #0006), url("assets/images/0-imgImage2.png") 19% top / 129% auto no-repeat;
+  min-height: 64.65vw;
+  padding: 7rem 10% 5rem;
+}
+.hero-copy { width: min(100%, 14.55em); font-size: var(--titulo); }
+.hero-copy h1 { font: 700 var(--titulo)/1.25 Orbitron; margin-bottom: .9em; }
+.hero-copy p { font: 500 var(--menu)/1.3 Rajdhani; margin-bottom: 2em; }
+
+/* Los enlaces pueden pasar a otra línea gracias a flex-wrap en el HTML. */
+.hero-actions { gap: 1rem 3.4vw; font: var(--menu) Audiowide; }
+.btn-top {
+  background: var(--azul);
+  color: black;
+  font: inherit;
+  width: min(100%, 15.7em);
+  padding: .85em;
+  border-radius: 1.1em;
+}
+.btn-top:hover, .btn-top:focus-visible { background: #75e5ff; color: black; }
+
+/* Coches. inset: 0 llena el bloque. flex reparte el alto entre los tres fondos.
+   cover recorta la imagen sin deformarla. */
+.car-list { padding: max(8rem, 9.84vw) 5.38% 4.7%; }
+.car-backgrounds { position: absolute; inset: 0; z-index: -1; opacity: .65; }
+.car-backgrounds div { flex: 1; background: center / cover; }
+.car-backgrounds div:first-child { background-image: url("assets/images/1-imgImage.png"); }
+.car-backgrounds div:nth-child(2) { background-image: url("assets/images/1-imgImage8.png"); }
+.car-backgrounds div:last-child { flex: 1.15; background-image: url("assets/images/1-imgImage9.png"); }
+
+/* La ficha puede crecer si el texto ocupa más líneas. + separa fichas consecutivas. */
+.car-card { background: #d9d9d94d; border-radius: 1.5rem; padding: max(1rem, 2.2vw); min-height: 32.35vw; }
+.car-card + .car-card { margin-top: 6.3vw; }
+.car-rank { color: #ff7800; font: 500 var(--titulo) Orbitron; text-shadow: 0 1px 4px #222; }
+
+/* Las fotos conservan su proporción. El escudo acompaña al nombre del coche. */
+.car-photo img { width: 90%; aspect-ratio: 2; object-fit: cover; }
+.car-caption { width: 90%; margin-top: .5rem; text-shadow: 0 1px 4px black; }
+.car-caption h2 { font: 500 var(--texto) Rajdhani; }
+.car-badge { width: clamp(2rem, 3.4vw, 4rem); }
+.car-description {
+  background: #323238ab;
+  border-radius: 1.5rem;
+  min-height: 19.7vw;
+  font: 600 var(--texto)/1.25 Rajdhani;
+}
+
+/* Black List. Bootstrap distribuye los grupos. Grid alinea las tres imágenes de cada rival.
+   fr reparte el espacio en partes proporcionales. */
+.blacklist-content {
+  background: linear-gradient(#0006, #0006), url("assets/images/2-imgImage.png") center / cover;
+  padding: max(9rem, 13.1vw) 4% 7.6%;
+}
+.rival-grid { --bs-gutter-x: 4.9vw; }
+.rival-column { gap: max(1rem, 2.65vw); }
+.rival { display: grid; grid-template-columns: 43fr 24fr 33fr; align-items: center; }
+.rival img { width: 100%; min-width: 0; object-fit: cover; }
+.rival-car { aspect-ratio: 16/9; }
+.rival-portrait { aspect-ratio: 1; }
+.rival-signature { aspect-ratio: 2; }
+.rival .rival-signature-narrow { width: 67%; aspect-ratio: 4/3; justify-self: center; }
+
+/* Pie. El fondo llena la ventana. Solo el texto tiene un ancho máximo de lectura. */
+.site-footer { background: #363636; padding: max(2rem, 5vw) 4%; }
+.footer-wrap { max-width: 76rem; }
+.footer-row { font-size: var(--texto); line-height: 1.2; }
+.footer-row h2 { font: 700 var(--texto) Rajdhani; }
+.project-note p { max-width: 20em; margin: 0; }
+.footer-nav a { text-decoration: none; }
+.copyright { margin-top: 5vw; font: clamp(.9rem, 1.74vw, 1.875rem)/1.35 Orbitron; }
+
+/* En ventanas estrechas se ajusta el recorte y se reserva espacio para el menú. */
+@media (max-width: 991px) {
+  .hero-content { background-size: cover; background-position: 40% center; min-height: 85svh; padding: 10rem 6% 4rem; }
+  .site-nav { padding-inline: 3%; }
+  .nav-link { padding: .75em .8em; }
+  .car-list { padding-top: 9rem; }
+  .car-photo img, .car-caption { width: 100%; }
+}
+
+/* JS activa esta entrada breve. Sin JS o con movimiento reducido todo sigue visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-active { animation: entrada .4s ease-out; }
+  @keyframes entrada {
+    from { opacity: .55; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
