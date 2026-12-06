@@ -1,163 +1,253 @@
 <!doctype html>
 <!-- lang indica al navegador y al lector de pantalla que el contenido está en español. -->
 <html lang="es">
-<head>
-  <!-- UTF-8 permite escribir tildes y ñ. title da nombre a la pestaña. -->
-  <meta charset="utf-8">
-  <!-- viewport evita que el móvil simule una pantalla de escritorio. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coches | NFS Most Wanted Cars</title>
-  <!-- Bootstrap se carga primero para que style.css pueda ajustar sus componentes. -->
-  <link rel="stylesheet" href="assets/bootstrap.min.css">
-  <link rel="stylesheet" href="style.css">
-  <!-- defer espera a que el HTML esté disponible antes de ejecutar las animaciones. -->
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <!-- Este enlace aparece al navegar con Tab y permite saltar la cabecera. -->
-  <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
-  <!-- container-fluid ocupa todo el ancho. px-0 quita el relleno lateral. -->
-  <div class="container-fluid px-0 position-relative stage">
-  <!-- Barra común. navbar organiza la marca y los enlaces. En móvil, los enlaces pasan debajo de la marca. -->
-  <header class="site-header">
-    <nav class="navbar site-nav flex-column flex-sm-row gap-2" aria-label="Navegación principal">
-      <a class="brand d-inline-flex align-items-center" href="index.html"><img src="assets/images/1-imgImage1.png" alt="" width="49" height="49"><span>CARS</span></a>
-      <!-- gap separa los enlaces. aria-current marca la página abierta. -->
-      <ul class="nav nav-pills justify-content-center gap-2 gap-lg-4">
-          <li class="nav-item"><a class="nav-link rounded-pill text-white" href="index.html">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link rounded-pill text-white" href="coches.html" aria-current="page">Coches</a></li>
-          <li class="nav-item"><a class="nav-link rounded-pill text-white" href="black-list.html">Black List</a></li>
-      </ul>
-    </nav>
-  </header>
-    <main id="contenido" class="car-list">
-      <!-- El diseño comienza con el puesto 5. El encabezado describe la página para lectores de pantalla. -->
-      <h1 class="visually-hidden">Top 5 coches</h1>
-      <!-- Las tres fotos de fondo se reparten el alto de la lista y son decorativas. -->
-      <div class="car-backgrounds d-flex flex-column" aria-hidden="true"><div></div><div></div><div></div></div>
-      <!-- Puesto 5. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
-      <article class="car-card" data-reveal aria-labelledby="coche-5">
-        <p class="car-rank">#5</p>
-        <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
-        <div class="row g-4 align-items-center">
-          <figure class="col-md-5 car-figure mb-0">
-            <div class="car-photo">
-              <img src="assets/images/1-imgImage3.png" alt="Porsche 911 Turbo S" decoding="async">
-            </div>
-            <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
-            <figcaption class="car-caption d-flex align-items-center justify-content-center">
-              <img class="car-badge" src="assets/images/1-imgImage4.png" alt="" loading="lazy">
-              <h2 id="coche-5" class="mb-0">Porsche 911 Turbo S</h2>
-            </figcaption>
-          </figure>
-          <div class="col-md-7">
-            <p class="car-description mb-0 p-3 d-flex align-items-center">Un ícono de la velocidad alemana, el Porsche 911 Turbo S (996) combina lujo y rendimiento en un solo paquete. En Need for Speed: Most Wanted, este auto destaca por su aceleración brutal, tracción perfecta y excelente control en curvas, lo que lo hace ideal tanto para evadir policías como para dominar carreras callejeras. Su tracción total (AWD) le da una ventaja clara en los circuitos con muchas curvas, y su velocidad punta lo mantiene competitivo incluso frente a los superautos más costosos del juego.</p>
-          </div>
-        </div>
-      </article>
-      <!-- Puesto 4. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
-      <article class="car-card" data-reveal aria-labelledby="coche-4">
-        <p class="car-rank">#4</p>
-        <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
-        <div class="row g-4 align-items-center">
-          <figure class="col-md-5 car-figure mb-0">
-            <div class="car-photo">
-              <img src="assets/images/1-imgImage2.png" alt="Mercedes-Benz SLR McLaren" decoding="async" loading="lazy">
-            </div>
-            <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
-            <figcaption class="car-caption d-flex align-items-center justify-content-center">
-              <img class="car-badge" src="assets/images/1-imgImage5.png" alt="" loading="lazy">
-              <h2 id="coche-4" class="mb-0">Mercedes-Benz SLR McLaren</h2>
-            </figcaption>
-          </figure>
-          <div class="col-md-7">
-            <p class="car-description mb-0 p-3 d-flex align-items-center">El Mercedes-Benz SLR McLaren es una bestia en la carretera. Con su diseño aerodinámico y su motor V8 sobrealimentado, este superdeportivo mezcla potencia bruta con elegancia alemana. En Need for Speed: Most Wanted, el SLR destaca por su impresionante velocidad máxima y aceleración agresiva, capaz de dejar atrás tanto a corredores como a patrullas de policía. Aunque su tracción trasera requiere más habilidad al conducir, su respuesta en rectas largas lo convierte en uno de los autos más dominantes del juego.</p>
-          </div>
-        </div>
-      </article>
-      <!-- Puesto 3. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
-      <article class="car-card" data-reveal aria-labelledby="coche-3">
-        <p class="car-rank">#3</p>
-        <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
-        <div class="row g-4 align-items-center">
-          <figure class="col-md-5 car-figure mb-0">
-            <div class="car-photo">
-              <img src="assets/images/1-imgImage6.png" alt="Lamborghini Murciélago" decoding="async" loading="lazy">
-            </div>
-            <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
-            <figcaption class="car-caption d-flex align-items-center justify-content-center">
-              <img class="car-badge" src="assets/images/1-imgImage7.png" alt="" loading="lazy">
-              <h2 id="coche-3" class="mb-0">Lamborghini Murciélago</h2>
-            </figcaption>
-          </figure>
-          <div class="col-md-7">
-            <p class="car-description mb-0 p-3 d-flex align-items-center">El Lamborghini Murciélago impone respeto con solo escucharlo rugir. En Need for Speed: Most Wanted, este toro italiano es sinónimo de velocidad brutal y diseño exótico. Con su motor V12 y tracción total, el Murciélago es una máquina de dominar rectas largas y salir con potencia de las curvas. Aunque su tamaño y peso lo hacen un poco rígido en maniobras cerradas, su potencia y presencia en pista lo convierten en un favorito absoluto entre los jugadores.</p>
-          </div>
-        </div>
-      </article>
-      <!-- Puesto 2. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
-      <article class="car-card" data-reveal aria-labelledby="coche-2">
-        <p class="car-rank">#2</p>
-        <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
-        <div class="row g-4 align-items-center">
-          <figure class="col-md-5 car-figure mb-0">
-            <div class="car-photo">
-              <img src="assets/images/1-imgImage10.png" alt="Ford GT" decoding="async" loading="lazy">
-            </div>
-            <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
-            <figcaption class="car-caption d-flex align-items-center justify-content-center">
-              <img class="car-badge" src="assets/images/1-imgImage11.png" alt="" loading="lazy">
-              <h2 id="coche-2" class="mb-0">Ford GT</h2>
-            </figcaption>
-          </figure>
-          <div class="col-md-7">
-            <p class="car-description mb-0 p-3 d-flex align-items-center">El Ford GT es un tributo moderno al clásico GT40, y en Need for Speed: Most Wanted, es una auténtica bala sobre ruedas. Su ligereza y potente motor lo convierten en uno de los autos con mejor relación peso-potencia del juego. Gracias a su agilidad y respuesta inmediata, el Ford GT es ideal para jugadores que buscan precisión, velocidad y control en carreras exigentes.</p>
-          </div>
-        </div>
-      </article>
-      <!-- Puesto 1. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
-      <article class="car-card" data-reveal aria-labelledby="coche-1">
-        <p class="car-rank">#1</p>
-        <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
-        <div class="row g-4 align-items-center">
-          <figure class="col-md-5 car-figure mb-0">
-            <div class="car-photo">
-              <img src="assets/images/1-imgImage12.png" alt="Porsche Carrera GT" decoding="async" loading="lazy">
-            </div>
-            <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
-            <figcaption class="car-caption d-flex align-items-center justify-content-center">
-              <img class="car-badge" src="assets/images/1-imgImage4.png" alt="" loading="lazy">
-              <h2 id="coche-1" class="mb-0">Porsche Carrera GT</h2>
-            </figcaption>
-          </figure>
-          <div class="col-md-7">
-            <p class="car-description mb-0 p-3 d-flex align-items-center">El Porsche Carrera GT es la cúspide del rendimiento en Need for Speed: Most Wanted. Con su motor V10 y su diseño ultraligero, este auto es una bala diseñada para el asfalto. Aunque su manejo es más exigente que otros superdeportivos, en manos hábiles se convierte en un monstruo imparable. Ideal para jugadores expertos, el Carrera GT es el coche que recompensa el dominio total del volante con una mezcla insana de potencia, velocidad y estilo.</p>
-          </div>
-        </div>
-      </article>
-    </main>
-  </div>
-  <!-- Pie común. La cuadrícula de Bootstrap coloca los tres bloques en una fila a partir del tamaño md. -->
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <div class="row g-4 footer-row">
-        <div class="col-md-auto"><a class="brand d-inline-flex align-items-center" href="index.html"><img src="assets/images/1-imgImage1.png" alt="" width="49" height="49"><span>CARS</span></a></div>
-        <div class="col-md project-note">
-          <h2>Sobre el Proyecto</h2>
-          <p>Este sitio fue desarrollado como parte de un proyecto universitario con temática basada en el videojuego Need for Speed: Most Wanted (2005).</p>
-        </div>
-        <nav class="col-md-auto footer-nav" aria-label="Enlaces del pie">
-          <h2>Enlaces</h2>
-          <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="coches.html">Coches</a></li>
-            <li><a href="black-list.html">Black List</a></li>
+  <head>
+    <!-- UTF-8 permite escribir tildes y ñ. title da nombre a la pestaña. -->
+    <meta charset="utf-8" />
+    <!-- viewport evita que el móvil simule una pantalla de escritorio. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coches | NFS Most Wanted Cars</title>
+    <!-- Bootstrap se carga primero para que style.css pueda ajustar sus componentes. -->
+    <link rel="stylesheet" href="assets/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- defer espera a que el HTML esté disponible antes de ejecutar las animaciones. -->
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <!-- Este enlace aparece al navegar con Tab y permite saltar la cabecera. -->
+    <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
+    <!-- container-fluid ocupa todo el ancho. px-0 quita el relleno lateral. -->
+    <div class="container-fluid px-0 position-relative stage">
+      <!-- Barra común. navbar organiza la marca y los enlaces. En móvil, los enlaces pasan debajo de la marca. -->
+      <header class="site-header">
+        <nav
+          class="navbar site-nav flex-column flex-sm-row gap-2"
+          aria-label="Navegación principal"
+        >
+          <a class="brand d-inline-flex align-items-center" href="index.html"
+            ><img src="assets/images/1-imgImage1.png" alt="" width="49" height="49" /><span
+              >CARS</span
+            ></a
+          >
+          <!-- gap separa los enlaces. aria-current marca la página abierta. -->
+          <ul class="nav nav-pills justify-content-center gap-2 gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link rounded-pill text-white" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link rounded-pill text-white" href="coches.html" aria-current="page"
+                >Coches</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link rounded-pill text-white" href="black-list.html">Black List</a>
+            </li>
           </ul>
         </nav>
-      </div>
-      <!-- El año se conserva tal como aparece en el diseño original. -->
-      <p class="text-center copyright mb-0">© 2025 NFS Most Wanted Cars | Proyecto académico sin fines de lucro</p>
+      </header>
+      <main id="contenido" class="car-list">
+        <!-- El diseño comienza con el puesto 5. El encabezado describe la página para lectores de pantalla. -->
+        <h1 class="visually-hidden">Top 5 coches</h1>
+        <!-- Las tres fotos de fondo se reparten el alto de la lista y son decorativas. -->
+        <div class="car-backgrounds d-flex flex-column" aria-hidden="true">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <!-- Puesto 5. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
+        <article class="car-card" data-reveal aria-labelledby="coche-5">
+          <p class="car-rank">#5</p>
+          <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
+          <div class="row g-4 align-items-center">
+            <figure class="col-md-5 car-figure mb-0">
+              <div class="car-photo">
+                <img
+                  src="assets/images/1-imgImage3.png"
+                  alt="Porsche 911 Turbo S"
+                  decoding="async"
+                />
+              </div>
+              <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
+              <figcaption class="car-caption d-flex align-items-center justify-content-center">
+                <img class="car-badge" src="assets/images/1-imgImage4.png" alt="" loading="lazy" />
+                <h2 id="coche-5" class="mb-0">Porsche 911 Turbo S</h2>
+              </figcaption>
+            </figure>
+            <div class="col-md-7">
+              <p class="car-description mb-0 p-3 d-flex align-items-center">
+                Un ícono de la velocidad alemana, el Porsche 911 Turbo S (996) combina lujo y
+                rendimiento en un solo paquete. En Need for Speed: Most Wanted, este auto destaca
+                por su aceleración brutal, tracción perfecta y excelente control en curvas, lo que
+                lo hace ideal tanto para evadir policías como para dominar carreras callejeras. Su
+                tracción total (AWD) le da una ventaja clara en los circuitos con muchas curvas, y
+                su velocidad punta lo mantiene competitivo incluso frente a los superautos más
+                costosos del juego.
+              </p>
+            </div>
+          </div>
+        </article>
+        <!-- Puesto 4. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
+        <article class="car-card" data-reveal aria-labelledby="coche-4">
+          <p class="car-rank">#4</p>
+          <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
+          <div class="row g-4 align-items-center">
+            <figure class="col-md-5 car-figure mb-0">
+              <div class="car-photo">
+                <img
+                  src="assets/images/1-imgImage2.png"
+                  alt="Mercedes-Benz SLR McLaren"
+                  decoding="async"
+                  loading="lazy"
+                />
+              </div>
+              <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
+              <figcaption class="car-caption d-flex align-items-center justify-content-center">
+                <img class="car-badge" src="assets/images/1-imgImage5.png" alt="" loading="lazy" />
+                <h2 id="coche-4" class="mb-0">Mercedes-Benz SLR McLaren</h2>
+              </figcaption>
+            </figure>
+            <div class="col-md-7">
+              <p class="car-description mb-0 p-3 d-flex align-items-center">
+                El Mercedes-Benz SLR McLaren es una bestia en la carretera. Con su diseño
+                aerodinámico y su motor V8 sobrealimentado, este superdeportivo mezcla potencia
+                bruta con elegancia alemana. En Need for Speed: Most Wanted, el SLR destaca por su
+                impresionante velocidad máxima y aceleración agresiva, capaz de dejar atrás tanto a
+                corredores como a patrullas de policía. Aunque su tracción trasera requiere más
+                habilidad al conducir, su respuesta en rectas largas lo convierte en uno de los
+                autos más dominantes del juego.
+              </p>
+            </div>
+          </div>
+        </article>
+        <!-- Puesto 3. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
+        <article class="car-card" data-reveal aria-labelledby="coche-3">
+          <p class="car-rank">#3</p>
+          <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
+          <div class="row g-4 align-items-center">
+            <figure class="col-md-5 car-figure mb-0">
+              <div class="car-photo">
+                <img
+                  src="assets/images/1-imgImage6.png"
+                  alt="Lamborghini Murciélago"
+                  decoding="async"
+                  loading="lazy"
+                />
+              </div>
+              <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
+              <figcaption class="car-caption d-flex align-items-center justify-content-center">
+                <img class="car-badge" src="assets/images/1-imgImage7.png" alt="" loading="lazy" />
+                <h2 id="coche-3" class="mb-0">Lamborghini Murciélago</h2>
+              </figcaption>
+            </figure>
+            <div class="col-md-7">
+              <p class="car-description mb-0 p-3 d-flex align-items-center">
+                El Lamborghini Murciélago impone respeto con solo escucharlo rugir. En Need for
+                Speed: Most Wanted, este toro italiano es sinónimo de velocidad brutal y diseño
+                exótico. Con su motor V12 y tracción total, el Murciélago es una máquina de dominar
+                rectas largas y salir con potencia de las curvas. Aunque su tamaño y peso lo hacen
+                un poco rígido en maniobras cerradas, su potencia y presencia en pista lo convierten
+                en un favorito absoluto entre los jugadores.
+              </p>
+            </div>
+          </div>
+        </article>
+        <!-- Puesto 2. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
+        <article class="car-card" data-reveal aria-labelledby="coche-2">
+          <p class="car-rank">#2</p>
+          <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
+          <div class="row g-4 align-items-center">
+            <figure class="col-md-5 car-figure mb-0">
+              <div class="car-photo">
+                <img
+                  src="assets/images/1-imgImage10.png"
+                  alt="Ford GT"
+                  decoding="async"
+                  loading="lazy"
+                />
+              </div>
+              <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
+              <figcaption class="car-caption d-flex align-items-center justify-content-center">
+                <img class="car-badge" src="assets/images/1-imgImage11.png" alt="" loading="lazy" />
+                <h2 id="coche-2" class="mb-0">Ford GT</h2>
+              </figcaption>
+            </figure>
+            <div class="col-md-7">
+              <p class="car-description mb-0 p-3 d-flex align-items-center">
+                El Ford GT es un tributo moderno al clásico GT40, y en Need for Speed: Most Wanted,
+                es una auténtica bala sobre ruedas. Su ligereza y potente motor lo convierten en uno
+                de los autos con mejor relación peso-potencia del juego. Gracias a su agilidad y
+                respuesta inmediata, el Ford GT es ideal para jugadores que buscan precisión,
+                velocidad y control en carreras exigentes.
+              </p>
+            </div>
+          </div>
+        </article>
+        <!-- Puesto 1. Las dos columnas se apilan por debajo del tamaño md de Bootstrap. -->
+        <article class="car-card" data-reveal aria-labelledby="coche-1">
+          <p class="car-rank">#1</p>
+          <!-- row tiene 12 columnas. Desde md (768 px), la foto usa 5 y el texto 7. g-4 los separa. -->
+          <div class="row g-4 align-items-center">
+            <figure class="col-md-5 car-figure mb-0">
+              <div class="car-photo">
+                <img
+                  src="assets/images/1-imgImage12.png"
+                  alt="Porsche Carrera GT"
+                  decoding="async"
+                  loading="lazy"
+                />
+              </div>
+              <!-- El emblema acompaña al nombre, que ya se presenta como encabezado. -->
+              <figcaption class="car-caption d-flex align-items-center justify-content-center">
+                <img class="car-badge" src="assets/images/1-imgImage4.png" alt="" loading="lazy" />
+                <h2 id="coche-1" class="mb-0">Porsche Carrera GT</h2>
+              </figcaption>
+            </figure>
+            <div class="col-md-7">
+              <p class="car-description mb-0 p-3 d-flex align-items-center">
+                El Porsche Carrera GT es la cúspide del rendimiento en Need for Speed: Most Wanted.
+                Con su motor V10 y su diseño ultraligero, este auto es una bala diseñada para el
+                asfalto. Aunque su manejo es más exigente que otros superdeportivos, en manos
+                hábiles se convierte en un monstruo imparable. Ideal para jugadores expertos, el
+                Carrera GT es el coche que recompensa el dominio total del volante con una mezcla
+                insana de potencia, velocidad y estilo.
+              </p>
+            </div>
+          </div>
+        </article>
+      </main>
     </div>
-  </footer>
-</body>
+    <!-- Pie común. La cuadrícula de Bootstrap coloca los tres bloques en una fila a partir del tamaño md. -->
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div class="row g-4 footer-row">
+          <div class="col-md-auto">
+            <a class="brand d-inline-flex align-items-center" href="index.html"
+              ><img src="assets/images/1-imgImage1.png" alt="" width="49" height="49" /><span
+                >CARS</span
+              ></a
+            >
+          </div>
+          <div class="col-md project-note">
+            <h2>Sobre el Proyecto</h2>
+            <p>
+              Este sitio fue desarrollado como parte de un proyecto universitario con temática
+              basada en el videojuego Need for Speed: Most Wanted (2005).
+            </p>
+          </div>
+          <nav class="col-md-auto footer-nav" aria-label="Enlaces del pie">
+            <h2>Enlaces</h2>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="coches.html">Coches</a></li>
+              <li><a href="black-list.html">Black List</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- El año se conserva tal como aparece en el diseño original. -->
+        <p class="text-center copyright mb-0">
+          © 2025 NFS Most Wanted Cars | Proyecto académico sin fines de lucro
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
